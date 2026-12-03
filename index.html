@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CitaFácil, prototipo académico accesible para reservar citas.">
+  <title>CitaFácil | Reserva de citas</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="brand link-button" type="button" data-go="inicio" aria-label="Ir al inicio">CitaFácil</button>
+      <nav aria-label="Navegación principal">
+        <button type="button" class="nav-link link-button" data-go="inicio">Inicio</button>
+        <button type="button" class="nav-link link-button" data-go="servicio">Reservar cita</button>
+        <button type="button" class="nav-link link-button" id="btn-ayuda">Ayuda</button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="contenido" class="container" tabindex="-1">
+    <section id="inicio" class="screen active hero" aria-labelledby="titulo-inicio">
+      <span class="eyebrow">Atención en línea</span>
+      <h1 id="titulo-inicio">Reserva tu cita de forma sencilla</h1>
+      <p class="lead">Selecciona el servicio, elige una fecha y un horario disponible, completa tus datos y confirma tu cita.</p>
+      <div class="actions center">
+        <button class="btn primary" type="button" data-go="servicio">Reservar una cita</button>
+        <button class="btn secondary" type="button" id="consultar-reserva">Consultar mi reserva</button>
+      </div>
+      <div class="steps-summary" aria-label="Resumen del proceso">
+        <article><span aria-hidden="true">1</span><h2>Selecciona</h2><p>Elige el servicio que necesitas.</p></article>
+        <article><span aria-hidden="true">2</span><h2>Programa</h2><p>Escoge una fecha y un horario.</p></article>
+        <article><span aria-hidden="true">3</span><h2>Confirma</h2><p>Revisa tus datos y finaliza.</p></article>
+      </div>
+    </section>
+
+    <section id="servicio" class="screen" aria-labelledby="titulo-servicio">
+      <div class="progress" aria-label="Paso 1 de 4"><span style="width:25%"></span></div>
+      <p class="step-label">Paso 1 de 4</p>
+      <h1 id="titulo-servicio">Selecciona el servicio que necesitas</h1>
+      <p>Elige una opción para consultar sus fechas y horarios disponibles.</p>
+      <div id="servicios" class="card-grid" role="radiogroup" aria-label="Servicios disponibles"></div>
+      <p id="msg-servicio" class="status info" role="status">Selecciona un servicio para continuar.</p>
+      <div class="actions between"><button class="btn secondary" type="button" data-go="inicio">Volver al inicio</button><button id="continuar-servicio" class="btn primary" type="button" disabled>Continuar</button></div>
+    </section>
+
+    <section id="fecha" class="screen" aria-labelledby="titulo-fecha">
+      <div class="progress" aria-label="Paso 2 de 4"><span style="width:50%"></span></div>
+      <p class="step-label">Paso 2 de 4</p>
+      <h1 id="titulo-fecha">Elige la fecha y el horario de tu cita</h1>
+      <div class="selection-summary"><strong>Servicio:</strong> <span id="servicio-resumen">Sin seleccionar</span> <button type="button" class="text-action" data-go="servicio">Cambiar servicio</button></div>
+      <fieldset><legend>Selecciona una fecha</legend><div id="fechas" class="option-row"></div></fieldset>
+      <fieldset><legend>Selecciona un horario</legend><p id="ayuda-horario">Primero selecciona una fecha.</p><div id="horarios" class="option-row" aria-describedby="ayuda-horario"></div></fieldset>
+      <p id="msg-fecha" class="status info" role="status">Selecciona una fecha y un horario disponible.</p>
+      <div class="actions between"><button class="btn secondary" type="button" data-go="servicio">Volver</button><button id="continuar-fecha" class="btn primary" type="button" disabled>Continuar</button></div>
+    </section>
+
+    <section id="datos" class="screen" aria-labelledby="titulo-datos">
+      <div class="progress" aria-label="Paso 3 de 4"><span style="width:75%"></span></div>
+      <p class="step-label">Paso 3 de 4</p>
+      <h1 id="titulo-datos">Completa tus datos</h1>
+      <p>Los campos marcados con asterisco (*) son obligatorios. Para la prueba puedes usar los datos ficticios indicados.</p>
+      <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden></div>
+      <form id="form-datos" novalidate>
+        <div class="form-group"><label for="nombre">Nombres y apellidos *</label><input id="nombre" name="nombre" autocomplete="name" placeholder="Ejemplo: Usuario de prueba" required><small id="nombre-help">Ingresa al menos dos caracteres.</small><p class="field-error" id="nombre-error"></p></div>
+        <div class="form-group"><label for="dni">Documento de identidad *</label><input id="dni" name="dni" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="12345678" required aria-describedby="dni-help dni-error"><small id="dni-help">Ingresa los 8 dígitos del DNI.</small><p class="field-error" id="dni-error"></p></div>
+        <div class="form-group"><label for="correo">Correo electrónico *</label><input id="correo" name="correo" type="email" autocomplete="email" placeholder="prueba@correo.com" required><p class="field-error" id="correo-error"></p></div>
+        <div class="form-group"><label for="telefono">Número de teléfono *</label><input id="telefono" name="telefono" inputmode="numeric" maxlength="9" autocomplete="tel" placeholder="987654321" required><small>Ingresa un número de 9 dígitos.</small><p class="field-error" id="telefono-error"></p></div>
+        <div class="form-group"><label for="motivo">Motivo de la cita</label><textarea id="motivo" name="motivo" maxlength="250" rows="4" placeholder="Consulta de orientación general"></textarea><small><span id="contador">0</span>/250 caracteres</small></div>
+        <label class="check"><input id="declaracion" type="checkbox" required> Declaro que los datos ingresados son correctos.</label><p class="field-error" id="declaracion-error"></p>
+        <div class="actions between"><button class="btn secondary" type="button" data-go="fecha">Volver</button><button class="btn primary" type="submit">Revisar mi reserva</button></div>
+      </form>
+    </section>
+
+    <section id="revision" class="screen" aria-labelledby="titulo-revision">
+      <div class="progress" aria-label="Paso 4 de 4"><span style="width:100%"></span></div>
+      <p class="step-label">Paso 4 de 4</p>
+      <h1 id="titulo-revision">Revisa los datos de tu cita</h1>
+      <p>Verifica la información antes de confirmar. Puedes regresar y realizar cambios.</p>
+      <div id="resumen-final" class="review-grid"></div>
+      <div class="edit-actions"><button class="btn secondary" type="button" data-go="fecha">Editar fecha y horario</button><button class="btn secondary" type="button" data-go="datos">Editar mis datos</button></div>
+      <div class="actions between"><button class="btn secondary" type="button" data-go="datos">Volver</button><button id="confirmar" class="btn primary" type="button">Confirmar reserva</button></div>
+    </section>
+
+    <section id="confirmacion" class="screen confirmation" aria-labelledby="titulo-confirmacion">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h1 id="titulo-confirmacion">Tu cita fue confirmada</h1>
+      <p>La reserva se registró correctamente. Conserva el código para consultar los detalles de tu cita.</p>
+      <p class="booking-code">Código de reserva: <strong id="codigo-reserva"></strong></p>
+      <div id="confirmacion-resumen" class="final-card"></div>
+      <div class="actions center"><button class="btn secondary" id="copiar-codigo" type="button">Copiar código</button><button class="btn secondary" type="button" onclick="window.print()">Imprimir confirmación</button><button class="btn primary" type="button" id="otra-reserva">Realizar otra reserva</button></div>
+    </section>
+  </main>
+
+  <dialog id="modal-ayuda" aria-labelledby="titulo-ayuda"><h2 id="titulo-ayuda">Ayuda</h2><p>Completa cuatro pasos: servicio, fecha y horario, datos personales y revisión. Los campos obligatorios están marcados con un asterisco.</p><button class="btn primary" type="button" id="cerrar-ayuda">Cerrar</button></dialog>
+
+  <footer><div class="container">Proyecto académico de Interacción Hombre-Máquina · CitaFácil</div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
